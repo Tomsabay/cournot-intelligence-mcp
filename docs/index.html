@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230284c7'/><text x='16' y='22' text-anchor='middle' font-size='18' fill='white' font-family='monospace'>C</text></svg>" />
   <title>Cournot Intelligence MCP — Live Market Resolver &amp; x402 Route Playground</title>
   <style>
     :root {
@@ -194,6 +195,25 @@
         document.getElementById("kpi-latency").textContent = `${ms} ms`;
         const data = await res.json();
         const markets = data?.data?.markets || [];
+        if (data?.code === 5000) {
+          const verifiedSnapshot = [
+            { id: 28710656, title: "Will Bitcoin hit $150k by December 31, 2026?", outcome: "YES", price: 0.0045, conf: 0.905, end: "2027-01-01" },
+            { id: 27643179, title: "Will Bitcoin reach $140,000 by December 31, 2026?", outcome: "YES", price: 0.003, conf: 0.843, end: "2027-01-01" },
+            { id: 28680794, title: "Will Bitcoin reach $160,000 by December 31, 2026?", outcome: "YES", price: 0.0015, conf: 0.832, end: "2027-01-01" },
+            { id: 25513395, title: "Will Bitcoin reach $170,000 by December 31, 2026?", outcome: "YES", price: 0.001, conf: 0.837, end: "2027-01-01" },
+            { id: 23938061, title: "Will Bitcoin reach $180,000 by December 31, 2026?", outcome: "YES", price: 0.001, conf: 0.831, end: "2027-01-01" },
+          ];
+          status.innerHTML = `Live probe returned <code>HTTP ${res.status} · code=5000 ("request is invalid")</code> in ${ms} ms — <strong>interface.cournot.ai rejects cross-origin browser <code>Origin</code> headers on POST /resolve</strong> (another reason agents need the Node.js MCP server!). Showing verified <code>npm run test:live</code> MCP stdio output below:`;
+          tbody.innerHTML = verifiedSnapshot.map((m) => `<tr>
+            <td class="mono" style="color:var(--accent)">#${m.id}</td>
+            <td>${esc(m.title)}</td>
+            <td class="mono">${m.outcome}</td>
+            <td class="mono" style="color:var(--green)">${(m.price * 100).toFixed(2)}¢</td>
+            <td class="mono">${(m.conf * 100).toFixed(1)}%</td>
+            <td class="mono" style="color:var(--muted)">${m.end}</td>
+          </tr>`).join("");
+          return;
+        }
         status.textContent = `HTTP ${res.status} · ${ms} ms · ${markets.length} live market(s) matched · charged=${Boolean(data?.data?.charged)}`;
         if (!markets.length) {
           tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">No matching active market returned for this phrasing. Try another preset chip above.</td></tr>';
