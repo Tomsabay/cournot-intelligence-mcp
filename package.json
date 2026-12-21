@@ -1,0 +1,32 @@
+{
+  "name": "cournot-intelligence-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency Model Context Protocol (MCP) server for Cournot Protocol — live prediction-market disambiguation, Proof-of-Reasoning probability queries, cross-venue divergence rankings, and x402 v2 Base USDC / BNB USD1 payment inspection.",
+  "type": "module",
+  "main": "src/mcp-server.mjs",
+  "bin": {
+    "cournot-intelligence-mcp": "src/mcp-server.mjs"
+  },
+  "scripts": {
+    "start": "node src/mcp-server.mjs",
+    "test": "node test/live.test.mjs",
+    "test:live": "node test/live.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "cournot",
+    "prediction-markets",
+    "polymarket",
+    "kalshi",
+    "x402",
+    "base",
+    "bnb",
+    "ai-agents"
+  ],
+  "author": "Shaofeng Zhao (Tomsabay)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cournot Intelligence MCP — Live Market Resolver &amp; x402 Route Playground</title>
+  <style>
+    :root {
+      --bg: #080c14; --panel: #0f1624; --border: #1e2a42;
+      --text: #e6edf7; --muted: #8b9bb8; --accent: #38bdf8;
+      --green: #34d399; --amber: #fbbf24; --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #111c33 0%, var(--bg) 55%);
+      color: var(--text); line-height: 1.5; padding: 28px 18px 64px;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 999px; border: 1px solid #1e3a5f; background: rgba(56,189,248,0.08); color: var(--accent); font-size: 12px; font-weight: 600; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+    h1 { margin: 8px 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); max-width: 720px; font-size: 14px; margin: 0; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      background: #16233b; color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn.primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #38bdf8; }
+    .btn:hover { filter: brightness(1.12); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .card h2 { margin: 0 0 10px; font-size: 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(52,211,153,0.12); color: var(--green); border: 1px solid rgba(52,211,153,0.3); }
+    .pill.amber { background: rgba(251,191,36,0.12); color: var(--amber); border-color: rgba(251,191,36,0.3); }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    input[type="text"], input[type="number"] {
+      flex: 1; min-width: 200px; background: #090f1b; color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 14px;
+    }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chip { background: #121c30; border: 1px solid var(--border); color: var(--muted); padding: 4px 10px; border-radius: 999px; font-size: 12px; cursor: pointer; }
+    .chip:hover { color: var(--text); border-color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .kpi { background: #0b1220; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .kpi .label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .val { font-size: 20px; font-weight: 700; margin-top: 2px; }
+    pre { background: #070b12; border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 12px; color: #cbd5e1; margin: 8px 0 0; }
+    .status { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .note { background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.28); border-radius: 8px; padding: 10px 12px; font-size: 12.5px; color: #fde68a; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="badge"><span class="dot"></span> LIVE AGAINST interface.cournot.ai · ZERO BACKEND PROXY</div>
+        <h1>Cournot Intelligence MCP Playground</h1>
+        <p class="sub">Native zero-dependency Model Context Protocol (MCP) server for <strong>Cournot Protocol</strong> — enabling Claude Desktop, Cursor, Windsurf, Cline, and OpenAI Agents SDK to resolve live prediction markets, fetch Proof-of-Reasoning probabilities, scan cross-venue divergences, and decode Base USDC / BNB USD1 x402 v2 payment headers.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/Tomsabay/cournot-intelligence-mcp" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="btn" href="https://github.com/Cournot-AI/cournot-skills" target="_blank" rel="noopener">Upstream cournot-skills</a>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="label">MCP Tools</div><div class="val" style="color:var(--accent)">6 Tools</div></div>
+      <div class="kpi"><div class="label">Dependencies</div><div class="val" style="color:var(--green)">0 External</div></div>
+      <div class="kpi"><div class="label">x402 Settlement</div><div class="val" style="color:var(--purple)">Base + BNB</div></div>
+      <div class="kpi"><div class="label">Live Resolve Latency</div><div class="val" id="kpi-latency">-- ms</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <h2>
+        <span>1. Live Prediction Market Resolver <span class="mono" style="color:var(--muted);font-weight:400;">POST /intelligence/v1/resolve</span></span>
+        <span class="pill">FREE · charged: false · Direct CORS</span>
+      </h2>
+      <div class="row">
+        <input id="query-input" type="text" value="Will Bitcoin reach $150,000 in 2026?" placeholder="Enter any prediction market event..." />
+        <button id="resolve-btn" class="btn primary" onclick="runResolve()">Resolve Live</button>
+      </div>
+      <div class="chips">
+        <span class="chip" onclick="pickQuery('Will Bitcoin reach $150,000 in 2026?')">Bitcoin $150k 2026</span>
+        <span class="chip" onclick="pickQuery('Ethereum price above $5,000 in 2026')">Ethereum $5k</span>
+        <span class="chip" onclick="pickQuery('Federal Reserve interest rate cut')">Fed Interest Rate</span>
+        <span class="chip" onclick="pickQuery('OpenAI GPT-6 release')">AI / OpenAI</span>
+        <span class="chip" onclick="pickQuery('US recession in 2026')">US Recession</span>
+      </div>
+      <div id="resolve-status" class="status">Ready. Hits <code>https://interface.cournot.ai/intelligence/v1/resolve</code> directly from your browser.</div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Normalized Market Title</th><th>Outcome</th><th>Market Price</th><th>Match Conf.</th><th>End UTC</th></tr>
+          </thead>
+          <tbody id="resolve-tbody">
+            <tr><td colspan="6" style="color:var(--muted)">Loading live markets from interface.cournot.ai...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>
+          <span>2. x402 v2 Settlement &amp; Pack Calculator</span>
+          <span class="pill amber">Verified On-Chain</span>
+        </h2>
+        <div class="row" style="align-items:center;">
+          <label for="calls-input" style="font-size:13px;color:var(--muted);">Monthly agent calls:</label>
+          <input id="calls-input" type="number" min="1" max="100000" value="1200" oninput="updateCost()" style="max-width:140px;" />
+        </div>
+        <table>
+          <thead><tr><th>Tier</th><th>Unit Cost</th><th>Est. Spend</th></tr></thead>
+          <tbody id="cost-tbody"></tbody>
+        </table>
+        <div class="note">
+          <strong>Live Protocol DX Finding:</strong> <code>interface.cournot.ai</code> emits x402 v2 Base Mainnet USDC (<code>eip155:8453</code>, <code>0x833589...2913</code>) and BNB Chain USD1 EIP-3009 (<code>eip155:56</code>, <code>0x8d0D00...8B0d</code>) in the <code>payment-required</code> header, but <code>Access-Control-Expose-Headers</code> currently only lists <code>Content-Length,X-Token</code>. Running this Node.js MCP server reads &amp; decodes every 402 route cleanly without browser CORS header stripping.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>3. One-Click MCP Config (Claude / Cursor / Windsurf)</span>
+          <button class="btn" style="padding:4px 10px;font-size:12px;" onclick="copyConfig()">Copy JSON</button>
+        </h2>
+        <pre id="mcp-config">{
+  "mcpServers": {
+    "cournot": {
+      "command": "node",
+      "args": ["/path/to/cournot-intelligence-mcp/src/mcp-server.mjs"],
+      "env": {
+        "COURNOT_API_KEY": ""
+      }
+    }
+  }
+}</pre>
+        <div class="status" id="copy-status">Leave <code>COURNOT_API_KEY</code> empty for free <code>resolve</code> + x402 v2 route inspection, or pass a <code>ck_live_*</code> prepaid key.</div>
+        <h2 style="margin-top:14px;"><span>Exposed MCP Tools</span></h2>
+        <ul class="mono" style="margin:6px 0 0;padding-left:18px;color:#cbd5e1;line-height:1.8;">
+          <li>cournot_resolve_markets (FREE)</li>
+          <li>cournot_query_probability (PoR + x402)</li>
+          <li>cournot_rank_divergence (1-100 markets)</li>
+          <li>cournot_inspect_x402_routes (Base + BNB)</li>
+          <li>cournot_account_balance (masked)</li>
+          <li>cournot_x402_compatibility_audit</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    function normalizeTitle(raw) {
+      return String(raw || "")
+        .replace(/\bat any time\b/gi, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .replace(/\b(\d{4})-(\d{2})-(\d{2}) \d{2}:\d{2} UTC\b/g, (m, y, mo, d) => {
+          const i = Number(mo) - 1;
+          return i >= 0 && i < 12 ? `${MONTHS[i]} ${Number(d)}, ${y}` : m;
+        });
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+
+    function pickQuery(q) {
+      document.getElementById("query-input").value = q;
+      runResolve();
+    }
+
+    async function runResolve() {
+      const q = document.getElementById("query-input").value.trim();
+      const status = document.getElementById("resolve-status");
+      const tbody = document.getElementById("resolve-tbody");
+      if (!q) return;
+      status.textContent = "Querying live https://interface.cournot.ai/intelligence/v1/resolve ...";
+      const t0 = performance.now();
+      try {
+        const res = await fetch("https://interface.cournot.ai/intelligence/v1/resolve", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ message: q, limit: 6 }),
+        });
+        const ms = Math.round(performance.now() - t0);
+        document.getElementById("kpi-latency").textContent = `${ms} ms`;
+        const data = await res.json();
+        const markets = data?.data?.markets || [];
+        status.textContent = `HTTP ${res.status} · ${ms} ms · ${markets.length} live market(s) matched · charged=${Boolean(data?.data?.charged)}`;
+        if (!markets.length) {
+          tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">No matching active market returned for this phrasing. Try another preset chip above.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = markets.map((m) => {
+          const info = m.market_info || {};
+          const price = typeof info.market_outcome_price === "number" ? `${(info.market_outcome_price * 100).toFixed(2)}¢` : "--";
+          const conf = typeof m.matching_confidence === "number" ? `${(m.matching_confidence * 100).toFixed(1)}%` : "--";
+          const end = info.end_time ? info.end_time.slice(0, 10) : "--";
+          return `<tr>
+            <td class="mono" style="color:var(--accent)">#${esc(info.id)}</td>
+            <td>${esc(normalizeTitle(info.title))}</td>
+            <td class="mono">${esc(info.market_outcome || "YES")}</td>
+            <td class="mono" style="color:var(--green)">${price}</td>
+            <td class="mono">${conf}</td>
+            <td class="mono" style="color:var(--muted)">${esc(end)}</td>
+          </tr>`;
+        }).join("");
+      } catch (err) {
+        status.textContent = `Request failed: ${err.message}`;
+      }
+    }
+
+    function updateCost() {
+      const calls = Math.max(1, Number(document.getElementById("calls-input").value) || 1);
+      const rows = [
+        { name: "x402 Per-Call ($0.05)", unit: 0.05, total: calls * 0.05 },
+        { name: "Starter Pack ($25 / 550)", unit: 25 / 550, total: Math.ceil(calls / 550) * 25 },
+        { name: "Pro Pack ($100 / 2,400)", unit: 100 / 2400, total: Math.ceil(calls / 2400) * 100 },
+        { name: "Scale Pack ($500 / 13,000)", unit: 500 / 13000, total: Math.ceil(calls / 13000) * 500 },
+      ];
+      const best = Math.min(...rows.map((r) => r.total));
+      document.getElementById("cost-tbody").innerHTML = rows.map((r) => {
+        const hi = r.total === best ? ' style="color:var(--green);font-weight:700;"' : "";
+        return `<tr><td>${r.name}</td><td class="mono">$${r.unit.toFixed(4)}</td><td class="mono"${hi}>$${r.total.toFixed(2)}${r.total === best ? " ✓" : ""}</td></tr>`;
+      }).join("");
+    }
+
+    function copyConfig() {
+      navigator.clipboard.writeText(document.getElementById("mcp-config").textContent).then(() => {
+        document.getElementById("copy-status").textContent = "Copied MCP config JSON to clipboard.";
+      });
+    }
+
+    updateCost();
+    runResolve();
+  </script>
+</body>
+</html>
